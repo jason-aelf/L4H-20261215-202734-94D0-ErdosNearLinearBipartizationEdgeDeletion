@@ -9,5 +9,35 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-202734-94D0-ErdosNearLinearBipartizationEdgeDeletion",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "7e49f6060fd08c0d8e631ff457f6cd6c5b1e3e3cda2426584e68636346b199f9",
+      "source": {
+        "revision": "e17630e181eeb6e078ecbf7da7ebd5a5ef9fdd1e",
+        "path": "README.md",
+        "sha256": "c5f5d185658dc1b93671fbac67b886955122cc8e612aac35648662e4cbfad117",
+        "authors": [
+          "András Hajnal",
+          "Endre Szemerédi",
+          "Paul Erdős"
+        ],
+        "locator": "Section VII, final paragraph, the sentence beginning “On the other hand we believe,” immediately before Section VIII. PDF page 16, numbered 16 in the scan.",
+        "prior_credit": "Hajnal, Szemerédi and Erdős proposed this strict bound in 1981. In 1982 they proved a bound with exponent three halves for bipartization and obtained arbitrarily small positive exponent slack when a larger finite number of colors is allowed. Tanner Clary later proved a bipartization bound with arbitrarily small positive exponent slack and a multiplicative constant."
+      },
+      "reading": {
+        "en": {
+          "statement": "Is it true that for every real $\\varepsilon>0$ there exists a simple graph $G$ of chromatic number exactly $\\aleph_1$ such that, for every positive integer $m$, every subgraph of $G$ on exactly $m$ vertices can be made bipartite by deleting strictly fewer than $m^{1+\\varepsilon}$ of its edges?",
+          "title": "Near-linear edge deletion to make finite subgraphs bipartite (Erdős Problem 111, 1981)",
+          "value": "The conjecture asks whether an uncountably chromatic graph can have finite subgraphs that are this close to bipartite at every positive size. One graph must meet every strict deletion budget for a given exponent."
+        },
+        "zh": {
+          "statement": "是否对每个实数 $\\varepsilon>0$，都存在一个色数恰为 $\\aleph_1$ 的简单图 $G$，使得对每个正整数 $m$，$G$ 中每个恰有 $m$ 个顶点的子图都能通过删去严格少于 $m^{1+\\varepsilon}$ 条边变成二分图？",
+          "title": "Erdős 第 111 问的 1981 年有限子图二分化近线性删边猜想",
+          "value": "猜想考察不可数色图的有限子图在每个正规模上能有多接近二分图。给定指数后，同一个图须满足每个规模的严格删边界。"
+        }
+      }
+    }
+  }
 }
