@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "ε=0 被正性前提排除，任意小的正实数仍在范围内。",
+      "clause": "positive-real-epsilon",
+      "conclusion": "同一个命题覆盖任意小的正余量。",
+      "definitions": "`ℝ` 和 `0 < ε` 对应两种题面中的实数域和 `\\varepsilon>0`。",
+      "dependencies": "第 VII 节末句的 “for every ε > 0” 与 Lean 第 18 行。",
+      "hypotheses": "给定一个满足 ε>0 的任意实数 ε，才进入图的选择。",
+      "nonvacuity": "正实数存在，例如 ε=1。",
+      "quantifiers": "对每个正实数 ε。`∀ ε : ℝ` 在存在图之前。",
+      "scope_and_credit": "这是 Hajnal、Szemerédi 和 Erdős 原刊猜想的外层量词。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "换 m 或 H 时可以重新选 D，G 继续固定。",
+      "clause": "one-simple-graph",
+      "conclusion": "对这个固定 G，应同时成立精确色数条件及后续子图性质。",
+      "definitions": "`SimpleGraph V` 固定无向、无自环、无重边的图。",
+      "dependencies": "原刊 “there is a G … every subgraph … of which”，两语题面以及 Lean 第 19 至 22 行。",
+      "hypotheses": "G 可以随 ε 变化。给定 ε 以后，全部规模与子图共用同一个 G。",
+      "nonvacuity": "恰 ℵ₁ 色约束排除了空图及有限色图，且保证所有正规模都可取到。",
+      "quantifiers": "每个 ε 后存在 V、G。m 和 H 均在这一次图的选择之后量化。",
+      "scope_and_credit": "这是一图满足全部规模的存在上界。1987 年全称下界对每个恰 ℵ₁ 色图作断言。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "可数色和大于 ℵ₁ 色的图均无法充当这条存在命题的见证。",
+      "clause": "exact-chromatic-cardinal",
+      "conclusion": "`= ℵ₁` 要求第一不可数基数恰为该最小基数。",
+      "definitions": "Lean 第 12 至 14 行以可合法着色的颜色类型基数的下确界定义色数。有顶点类型本身作颜色的合法着色，因而可用颜色基数集合非空并有最小值。",
+      "dependencies": "1981 原刊末句 “of chromatic number ℵ₁”，双语假设及 Lean 第 12 至 14 行和第 20 行。",
+      "hypotheses": "定义与中英假设一致。图在顶点类型宇宙 u 中，颜色类型取同一宇宙。",
+      "nonvacuity": "等式使有限规模量词有实际实例。简单图的顶点作颜色给出色数定义的上限。",
+      "quantifiers": "固定 ε 后选取的 G 必须满足色数等式。",
+      "scope_and_credit": "原刊本段前句 FE38 的条件为 χ(G)≥ℵ₁。末句选择 χ(G)=ℵ₁，Clary 的渐近定理也保留这个等式。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m=1 含孤立单点，非诱导子图也在范围。空顶点集在本猜想的正规模约定之外。",
+      "clause": "every-positive-finite-subgraph",
+      "conclusion": "对于该规模全部子图都要存在删边见证。",
+      "definitions": "`G.Subgraph` 允许在选定顶点间保留任意一部分原边。`H.verts.Finite` 和 `H.verts.ncard = m` 明确有限且恰有 m 点。",
+      "dependencies": "原刊 “every subgraph of m vertices”，两语题面和假设，Lean 第 21 至 22 行。",
+      "hypotheses": "`0 < m`。有限性作为前提，保证 `ncard` 表示实际顶点数。",
+      "nonvacuity": "由于 G 恰 ℵ₁ 色，每个 m 都有 m 点子图。任意有限顶点集都可取其诱导子图。",
+      "quantifiers": "给定固定 G，先全称量化 m，再全称量化 H。",
+      "scope_and_credit": "诱导子图的删边见证可以与任意同顶点子图的边集取交，边数不会增加，二着色可限制到保留的边。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "右端为整数时 D 的条数不能取等号。m=1 时取 D 为空集，严格界成立。",
+      "clause": "strict-edge-budget",
+      "conclusion": "`<` 与原刊 “fewer than” 一致，阈值系数为一且适用每个正 m。",
+      "definitions": "`D ⊆ H.edgeSet` 指实际无向边，`D.Finite` 使 `D.ncard` 计数，转成实数后用实数幂作右端。",
+      "dependencies": "原刊 “by the omission of fewer than m^{1+ε} edges”，两语题面及 Lean 第 23 至 24 行。",
+      "hypotheses": "D 被限制为 H 自身的边，m 为正且 ε 为正。",
+      "nonvacuity": "有限性和边集包含关系排除了靠计数约定得到虚假的零删边。是否能满足严格预算正是命题所问。",
+      "quantifiers": "每个 H 的 D 单独存在，受 ε、m 和 H 约束。",
+      "scope_and_credit": "EHS82 定理 3(a) 与 Clary 逐点引理各有系数和非严格不等式。Clary 用较小余量可在充分大规模上满足这一严格界。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空边集和孤立顶点均可二着色，允许一个颜色类为空。",
+      "clause": "bipartite-result",
+      "conclusion": "剩余子图必须为二分图。",
+      "definitions": "`H.deleteEdges D` 保留 H 的顶点，`.coe.IsBipartite` 断言所剩边可用两种颜色合法着色。",
+      "dependencies": "原刊 “can be made bipartite” 与冻结双语稿、Lean 第 23 至 25 行。",
+      "hypotheses": "删边前的 H 有 m 个顶点，删去 D 后继续考察这组顶点。",
+      "nonvacuity": "删尽所有边总能满足二分性，预算与二分性必须由同一个见证同时达到。",
+      "quantifiers": "前述同一个 D 同时见证预算和删除后的二分性。",
+      "scope_and_credit": "EHS82 定义 3.1 中二分化对应颜色数至多二。定理 3(b) 的有限 r 可以随余量变化，来源中的结论允许较多颜色。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6ee80a4e3def6531814d9535414a2c160e1f962426d840589c50e8dbdc24b702",
+  "repository": "lean4human/L4H-20261215-202734-94D0-ErdosNearLinearBipartizationEdgeDeletion",
+  "reviewer_operation": "site-review-JUDDJ2sG7L_RezxR2JtYHQ5J5dgYDzNhIFQrRL6uNkc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "直接逐字核对给定 1981 年刊页图（SHA-256 181c7d4667eeb25b5fd9b97ec6492c67605ffc1f1940005834ef2725ca63574a）的第 VII 节末段。段首将问题归于 Hajnal、Szemerédi 和 Erdős，末句沿用 “we believe”，句后进入第 VIII 节。图的选择顺序、恰 ℵ₁ 色、全部子图、二着色和严格少于给定实幂的边数均来自末句。正 m 是原式的有限规模约定。研究论文 `research-paper`、猜想 `conjecture`、图论 `graph-theory`、Erdős 问题 `erdos-problems` 与管理稿的分类相符，`math` 是上级学科。该条引文的 `original-conjecture`、1981 年和三位提出者，以及登记的 `open-question`，均有原刊依据。 https://users.renyi.hu/~p_erdos/1981-16.pdf#page=16\n\n同段前句 FE38 从 χ(G)≥ℵ₁ 出发，对每个密度 c 要求存在一个有限 m 和一个不能在 cm 条的预算内二分化的子图。1987 年印刷页 225 第 7 问先写恰 ℵ₀ 色的另一提问，后在恰 ℵ₁ 色一段写 “for any such h(n), h(n)/n → ∞” 和 “However we have no guess of the true order of magnitude of h(n).” 4B0A 的冻结目标在每个恰 ℵ₁ 色的图上断言最坏二分化代价与 n 之比沿全序列趋向无穷。FE38 的有限规模见证、4B0A 的全序列下界、精确阶问题均有各自的量词与结论。普遍的超线性下界和对任意正余量的存在上界可以同时成立。1987 年同段回顾 h(n)<n^(3/2) 并另述允许至多 k 色时的指数余量，原文没有给出真正量级。 https://users.renyi.hu/~p_erdos/1987-28.pdf#page=3\n\nEHS82 印刷页 121 的定义 3.1 取所有 n 点诱导子图的最坏最小删边数，允许至多 k 色的版本在 k=2 时就是二分化。页 122 定理 3(a) 对每个基数 κ≥ω 构造 χ(G)>κ 的图，删边数 ≤2n^(3/2)。3(b) 对每个 ε>0 给有限 r，对每个 κ≥ω 构造 χ(G)>κ 的图，使删边后至多 r 色的代价 ≤n^(1+ε)。适用任意小余量的是允许有限 r 色的结论。3(a) 的指数与系数不足以推出本题任意余量下的逐规模严格预算。该条引文用于归功已证进展。 https://users.renyi.hu/~p_erdos/1982-11.pdf#page=6\n\nClary 的固定 `Solution.lean` 第 929–1031 行逐点引理给出每个正规模上非严格的 (2k−1)n^(1+1/k) 上界（k=j+1）。第 1034–1082 行的声明量化每个正 ε，图色数恰为 ℵ₁，结论是 atTop 下的大 O。证明中实际使用阈值 1 及统一乘法常数。README 的移位图估计与树形构造同此范围，固定 Formal Conjectures 第 130–146 行登记的也是这个大 O 命题。Palomar 条目的 Challenge、Solution 摘要与固定文件相同，同次运行 46043778923 尝试 1 的登记报告状态为 pass。取 δ=ε/2 后，对 n^(ε−δ)>C 的全部 n，C·n^(1+δ)<n^(1+ε)，并可把诱导子图的删边见证限制到任意子图。余下有限规模需要同一见证图的额外论证。例如向渐近见证图添加一个有限完全图分量，色数和大 O 界保留，且对 0<ε<1 可选足够大的该分量使其自身的二分化代价超过其规模的严格预算。这个例子检验了从渐近条件到同一图逐规模条件的直接推断。已核读的 Clary 声明和论证可用于归功渐近结果。 https://github.com/tanclary/erdos-111-palomar/blob/c6c96fa3e993f1859b297eb508f46d44ea9102e3/Erdos111/Solution.lean#L929-L1082 https://data.palomar-registry.org/entries/PALOMAR-2026-11-27-000058-v1.json\n\n管理稿同一 revision 的五条引文中，1981 年原刊承担 `original-conjecture`，EHS82、1987 年第 7 问、Clary、Bloom 索引均为背景。Bloom 用 Vinogradov 上界记号重述 1981 年猜想，原刊的严格逐规模问法决定 Y。已核对文献中，对 94D0 全范围严格界的书面解答和形式证明仍待考，四条背景引文均无 `written-proof` 或 `prior-solution`，角色与范围相符。 https://www.erdosproblems.com/111\n\n审核坐标和管理稿均为 revision 3，管理稿题仓链接同指 f4eb45543adadce55c15de8ec17161ee14263273。管理稿 Lean 字符串与冻结 Lean 逐字节一致，其 SHA-256 与审核坐标一致。中英文题名、题面、假设和来源与冻结稿一致，提出者、定位、书目和已有成果归功与对应管理字段及文献相符。用站点同版 KaTeX 0.19.1 严格渲染冻结稿及管理稿同值文本中的公式，英语题面 7 个和假设 1 个，简体中文题面 7 个和假设 1 个。输出确认 ε>0、ℵ 的下标 1、G、m 以及 m 的完整上标 1+ε，严格比较由两语正文表达。生产及最新规范的 `ProblemReviewInput` 定义相同。Lean 结论为冻结文本对应性核对，编译和题仓准入属于后续验收。",
+  "source_digest": "fd246c7e8f951a7075df86fd7b6c90b7d4e71a30d3da3c207fd04ec90cfab72a",
+  "target_id": "proposition"
+}

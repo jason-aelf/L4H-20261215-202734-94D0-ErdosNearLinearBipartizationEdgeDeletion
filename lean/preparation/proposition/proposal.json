@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "for every real $\\varepsilon>0$",
+      "id": "positive-real-epsilon",
+      "lean_fragment": "∀ ε : ℝ, 0 < ε →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "都存在一个色数恰为 $\\aleph_1$ 的简单图 $G$，使得对每个正整数 $m$",
+      "id": "one-simple-graph",
+      "lean_fragment": "∃ (V : Type u) (G : SimpleGraph V),\n      erdos111ChromaticCardinal G = ℵ₁ ∧\n      ∀ (m : ℕ), 0 < m →\n        ∀ H : G.Subgraph, H.verts.Finite → H.verts.ncard = m →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "of chromatic number exactly $\\aleph_1$",
+      "id": "exact-chromatic-cardinal",
+      "lean_fragment": "erdos111ChromaticCardinal G = ℵ₁ ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个正整数 $m$，$G$ 中每个恰有 $m$ 个顶点的子图",
+      "id": "every-positive-finite-subgraph",
+      "lean_fragment": "∀ (m : ℕ), 0 < m →\n        ∀ H : G.Subgraph, H.verts.Finite → H.verts.ncard = m →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "deleting strictly fewer than $m^{1+\\varepsilon}$ of its edges",
+      "id": "strict-edge-budget",
+      "lean_fragment": "∃ D ⊆ H.edgeSet, D.Finite ∧\n            (D.ncard : ℝ) < (m : ℝ) ^ (1 + ε) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "通过删去严格少于 $m^{1+\\varepsilon}$ 条边变成二分图",
+      "id": "bipartite-result",
+      "lean_fragment": "∃ D ⊆ H.edgeSet, D.Finite ∧\n            (D.ncard : ℝ) < (m : ℝ) ^ (1 + ε) ∧\n            (H.deleteEdges D).coe.IsBipartite",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f4eb45543adadce55c15de8ec17161ee14263273",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean statement expresses the 1981 conjecture. For each positive real exponent slack, it requires one simple graph of chromatic number exactly the first uncountable cardinal and a finite edge-deletion witness with the strict budget for every positive finite subgraph size.",
+      "credit": "András Hajnal, Endre Szemerédi and Paul Erdős posed the conjecture in Erdős’s 1981 paper. In 1982 they proved a bipartization bound with exponent three halves and a factor of two. Their arbitrarily small exponent slack allowed more than two colors after deletion. Tanner Clary later proved an arbitrarily small exponent slack for bipartization with a multiplicative constant, which yields the strict bound for all sufficiently large sizes after reducing the exponent slack.",
+      "motivation": "Infinite chromatic number can coexist with finite subgraphs that are nearly bipartite. Hajnal, Szemerédi and Erdős ask how small a deletion budget one uncountably chromatic graph can meet at every positive finite size.",
+      "statement": "Is it true that for every real $\\varepsilon>0$ there exists a simple graph $G$ of chromatic number exactly $\\aleph_1$ such that, for every positive integer $m$, every subgraph of $G$ on exactly $m$ vertices can be made bipartite by deleting strictly fewer than $m^{1+\\varepsilon}$ of its edges?",
+      "title": "Near-linear edge deletion to make finite subgraphs bipartite (Erdős Problem 111, 1981)"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 命题形式化了 1981 年的猜想。对每个正实数指数余量，命题要求选出一个色数恰为第一不可数基数的简单图，并给出每个正有限规模的每个子图在严格预算内的有限删边见证。",
+      "credit": "András Hajnal、Endre Szemerédi 和 Paul Erdős 在 Erdős 的 1981 年论文中提出此猜想。三人于 1982 年证明系数为二、指数为二分之三的二分化上界。他们得到任意小的正指数余量时，允许删边后使用多于两种颜色。Tanner Clary 后来证明了带乘法常数的近线性二分化上界。先取更小的指数余量，可在所有充分大规模上得到严格界。",
+      "motivation": "不可数色的图也可能拥有接近二分图的有限子图。Hajnal、Szemerédi 和 Erdős 问的是，同一个不可数色图能否在每个正有限规模上都满足如此小的删边预算。",
+      "statement": "是否对每个实数 $\\varepsilon>0$，都存在一个色数恰为 $\\aleph_1$ 的简单图 $G$，使得对每个正整数 $m$，$G$ 中每个恰有 $m$ 个顶点的子图都能通过删去严格少于 $m^{1+\\varepsilon}$ 条边变成二分图？",
+      "title": "Erdős 第 111 问的 1981 年有限子图二分化近线性删边猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-202734-94D0-ErdosNearLinearBipartizationEdgeDeletion",
+  "review_scope": {
+    "boundary_cases": "m=1 时删零条边即满足 0<1。m=0 时严格预算的右端为 0，冻结稿把原刊的有限规模按正整数读。ε=0 在正性前提之外。二分图可使用空删边集，孤立点继续计入 m。",
+    "correspondence": {
+      "conclusion": "Y 是原刊以 “we believe” 提出的存在猜想。对给定 ε 所选的同一张图，每个这样的子图各有一组有限删边见证，边数严格少于 m^(1+ε)，使剩余图为二分图。",
+      "correspondence": "冻结 `wishpool_target_prop` 依次量化 ε、V 和 G、m、H、D。`erdos111ChromaticCardinal G = ℵ₁` 固定精确色数，`H.verts.ncard = m` 固定顶点数，`D ⊆ H.edgeSet` 与 `D.Finite` 固定真实删边见证，实数严格不等式和 `IsBipartite` 给出结果。冻结稿两种语言均保留这些条件。",
+      "definitions": "色数是能合法着色的最小颜色基数。子图包含非诱导子图。删除其无向边时保留顶点，二分化指删除后可用两种颜色作合法顶点着色。",
+      "hypotheses": "先给任意 ε ∈ ℝ 且 ε > 0。再选一个简单图 G，要求 χ(G)=ℵ₁。对每个正整数 m，取 G 的任一顶点集有限且顶点数恰为 m 的子图。",
+      "reviewer": "site-review-JUDDJ2sG7L_RezxR2JtYHQ5J5dgYDzNhIFQrRL6uNkc",
+      "scope": "来源范围固定为 1981 年第 VII 节末句。FE38 对每个删边密度找一个有限规模的反例。1987 年第 7 问另有真正增长量级和 4B0A 的全序列超线性命题。文献中的带常数估计及充分大规模的推广用于说明进展。",
+      "source_statement": "Paul Erdős, Combinatorica 1 (1981), 25–42。第 VII 节末段最后一句，紧接 VIII 节，扫描第 16 页（期刊第 40 页）。合并行末断词并用纯文本记号转写为 “On the other hand we believe that for every ε > 0 there is a G of chromatic number ℵ₁ every subgraph of m vertices of which can be made bipartite by the omission of fewer than m^{1+ε} edges.” https://users.renyi.hu/~p_erdos/1981-16.pdf#page=16"
+    },
+    "dependencies": "主要依据为给定的 1981 年刊页图和对应 PDF 页。逐项读同版已冻结中英题面、假设、Lean 文本和管理引文。Mathlib 的 `SimpleGraph`、`Subgraph`、`Set.ncard`、实数幂和 `IsBipartite` 提供表述。EHS82、1987 年第 7 问及 Clary 的对应版本提供文献背景。",
+    "domains": "ε 是正实数，m 是正自然数，V 是类型宇宙 u 的顶点类型，G 为无向、无自环且无重边的简单图，H 为 G 的子图，D 是 H 的无向边集合，边数转为实数后与实幂比较。",
+    "nonvacuity": "恰 ℵ₁ 色确保有无限多个顶点，每个正 m 都能取到一个 m 点顶点集。有限简单图可以删完全部边得到二分图，冻结命题要求删边数另满足严格预算。",
+    "preparer": "site-publication-f4eb45543adadce55c15de8ec17161ee14263273",
+    "reviewer": "site-review-JUDDJ2sG7L_RezxR2JtYHQ5J5dgYDzNhIFQrRL6uNkc",
+    "source_sha256": "fd246c7e8f951a7075df86fd7b6c90b7d4e71a30d3da3c207fd04ec90cfab72a",
+    "target_digest": "7e49f6060fd08c0d8e631ff457f6cd6c5b1e3e3cda2426584e68636346b199f9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "András Hajnal",
+      "Endre Szemerédi",
+      "Paul Erdős"
+    ],
+    "locator": "Section VII, final paragraph, the sentence beginning “On the other hand we believe,” immediately before Section VIII. PDF page 16, numbered 16 in the scan.",
+    "path": "README.md",
+    "prior_credit": "Hajnal, Szemerédi and Erdős proposed this strict bound in 1981. In 1982 they proved a bound with exponent three halves for bipartization and obtained arbitrarily small positive exponent slack when a larger finite number of colors is allowed. Tanner Clary later proved a bipartization bound with arbitrarily small positive exponent slack and a multiplicative constant.",
+    "revision": "f4eb45543adadce55c15de8ec17161ee14263273",
+    "sha256": "fd246c7e8f951a7075df86fd7b6c90b7d4e71a30d3da3c207fd04ec90cfab72a"
+  },
+  "source_digest": "fd246c7e8f951a7075df86fd7b6c90b7d4e71a30d3da3c207fd04ec90cfab72a",
+  "sources": {
+    "README.md": {
+      "sha256": "fd246c7e8f951a7075df86fd7b6c90b7d4e71a30d3da3c207fd04ec90cfab72a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- SPDX-License-Identifier: Apache-2.0\n-- The chromatic cardinal definition follows Plasma AI, plasma-ai/erdos-111,\n-- Challenge.lean at a65c9f85709061da48af73dd3d4d1ed93c79d2aa.\n\nopen scoped Cardinal\n\nuniverse u\n\n/-- The least cardinality of a color type that admits a proper vertex coloring. -/\nnoncomputable def erdos111ChromaticCardinal {V : Type u} (G : SimpleGraph V) :\n    Cardinal.{u} :=\n  sInf {κ : Cardinal.{u} | ∃ α : Type u, Cardinal.mk α = κ ∧ Nonempty (G.Coloring α)}\n\n/-- For each positive exponent slack, one graph works for every positive finite size. -/\ndef wishpool_target_prop : Prop :=\n  ∀ ε : ℝ, 0 < ε →\n    ∃ (V : Type u) (G : SimpleGraph V),\n      erdos111ChromaticCardinal G = ℵ₁ ∧\n      ∀ (m : ℕ), 0 < m →\n        ∀ H : G.Subgraph, H.verts.Finite → H.verts.ncard = m →\n          ∃ D ⊆ H.edgeSet, D.Finite ∧\n            (D.ncard : ℝ) < (m : ℝ) ^ (1 + ε) ∧\n            (H.deleteEdges D).coe.IsBipartite\n",
+    "state": "preparing",
+    "target_digest": "7e49f6060fd08c0d8e631ff457f6cd6c5b1e3e3cda2426584e68636346b199f9"
+  },
+  "target_id": "proposition"
+}
