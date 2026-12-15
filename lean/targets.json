@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "7e49f6060fd08c0d8e631ff457f6cd6c5b1e3e3cda2426584e68636346b199f9",
-      "source": {
-        "revision": "f4eb45543adadce55c15de8ec17161ee14263273",
-        "path": "README.md",
-        "sha256": "fd246c7e8f951a7075df86fd7b6c90b7d4e71a30d3da3c207fd04ec90cfab72a",
-        "authors": [
-          "András Hajnal",
-          "Endre Szemerédi",
-          "Paul Erdős"
-        ],
-        "locator": "Section VII, final paragraph, the sentence beginning “On the other hand we believe,” immediately before Section VIII. PDF page 16, numbered 16 in the scan.",
-        "prior_credit": "Hajnal, Szemerédi and Erdős proposed this strict bound in 1981. In 1982 they proved a bound with exponent three halves for bipartization and obtained arbitrarily small positive exponent slack when a larger finite number of colors is allowed. Tanner Clary later proved a bipartization bound with arbitrarily small positive exponent slack and a multiplicative constant."
-      },
       "reading": {
         "en": {
           "statement": "Is it true that for every real $\\varepsilon>0$ there exists a simple graph $G$ of chromatic number exactly $\\aleph_1$ such that, for every positive integer $m$, every subgraph of $G$ on exactly $m$ vertices can be made bipartite by deleting strictly fewer than $m^{1+\\varepsilon}$ of its edges?",
@@ -37,7 +23,45 @@
           "title": "Erdős 第 111 问的 1981 年有限子图二分化近线性删边猜想",
           "value": "猜想考察不可数色图的有限子图在每个正规模上能有多接近二分图。给定指数后，同一个图须满足每个规模的严格删边界。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "m=1 时删零条边即满足 0<1。m=0 时严格预算的右端为 0，冻结稿把原刊的有限规模按正整数读。ε=0 在正性前提之外。二分图可使用空删边集，孤立点继续计入 m。",
+        "correspondence": {
+          "conclusion": "Y 是原刊以 “we believe” 提出的存在猜想。对给定 ε 所选的同一张图，每个这样的子图各有一组有限删边见证，边数严格少于 m^(1+ε)，使剩余图为二分图。",
+          "correspondence": "冻结 `wishpool_target_prop` 依次量化 ε、V 和 G、m、H、D。`erdos111ChromaticCardinal G = ℵ₁` 固定精确色数，`H.verts.ncard = m` 固定顶点数，`D ⊆ H.edgeSet` 与 `D.Finite` 固定真实删边见证，实数严格不等式和 `IsBipartite` 给出结果。冻结稿两种语言均保留这些条件。",
+          "definitions": "色数是能合法着色的最小颜色基数。子图包含非诱导子图。删除其无向边时保留顶点，二分化指删除后可用两种颜色作合法顶点着色。",
+          "hypotheses": "先给任意 ε ∈ ℝ 且 ε > 0。再选一个简单图 G，要求 χ(G)=ℵ₁。对每个正整数 m，取 G 的任一顶点集有限且顶点数恰为 m 的子图。",
+          "reviewer": "site-review-JUDDJ2sG7L_RezxR2JtYHQ5J5dgYDzNhIFQrRL6uNkc",
+          "scope": "来源范围固定为 1981 年第 VII 节末句。FE38 对每个删边密度找一个有限规模的反例。1987 年第 7 问另有真正增长量级和 4B0A 的全序列超线性命题。文献中的带常数估计及充分大规模的推广用于说明进展。",
+          "source_statement": "Paul Erdős, Combinatorica 1 (1981), 25–42。第 VII 节末段最后一句，紧接 VIII 节，扫描第 16 页（期刊第 40 页）。合并行末断词并用纯文本记号转写为 “On the other hand we believe that for every ε > 0 there is a G of chromatic number ℵ₁ every subgraph of m vertices of which can be made bipartite by the omission of fewer than m^{1+ε} edges.” https://users.renyi.hu/~p_erdos/1981-16.pdf#page=16"
+        },
+        "dependencies": "主要依据为给定的 1981 年刊页图和对应 PDF 页。逐项读同版已冻结中英题面、假设、Lean 文本和管理引文。Mathlib 的 `SimpleGraph`、`Subgraph`、`Set.ncard`、实数幂和 `IsBipartite` 提供表述。EHS82、1987 年第 7 问及 Clary 的对应版本提供文献背景。",
+        "domains": "ε 是正实数，m 是正自然数，V 是类型宇宙 u 的顶点类型，G 为无向、无自环且无重边的简单图，H 为 G 的子图，D 是 H 的无向边集合，边数转为实数后与实幂比较。",
+        "evidence": {
+          "audit_sha256": "0ed37b05c8588ceb376686d5c844ad16df282dcd660945a93d15de9be09e1d11",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6ee80a4e3def6531814d9535414a2c160e1f962426d840589c50e8dbdc24b702"
+        },
+        "nonvacuity": "恰 ℵ₁ 色确保有无限多个顶点，每个正 m 都能取到一个 m 点顶点集。有限简单图可以删完全部边得到二分图，冻结命题要求删边数另满足严格预算。",
+        "preparer": "site-publication-f4eb45543adadce55c15de8ec17161ee14263273",
+        "reviewer": "site-review-JUDDJ2sG7L_RezxR2JtYHQ5J5dgYDzNhIFQrRL6uNkc",
+        "source_sha256": "fd246c7e8f951a7075df86fd7b6c90b7d4e71a30d3da3c207fd04ec90cfab72a",
+        "target_digest": "7e49f6060fd08c0d8e631ff457f6cd6c5b1e3e3cda2426584e68636346b199f9"
+      },
+      "source": {
+        "authors": [
+          "András Hajnal",
+          "Endre Szemerédi",
+          "Paul Erdős"
+        ],
+        "locator": "Section VII, final paragraph, the sentence beginning “On the other hand we believe,” immediately before Section VIII. PDF page 16, numbered 16 in the scan.",
+        "path": "README.md",
+        "prior_credit": "Hajnal, Szemerédi and Erdős proposed this strict bound in 1981. In 1982 they proved a bound with exponent three halves for bipartization and obtained arbitrarily small positive exponent slack when a larger finite number of colors is allowed. Tanner Clary later proved a bipartization bound with arbitrarily small positive exponent slack and a multiplicative constant.",
+        "revision": "f4eb45543adadce55c15de8ec17161ee14263273",
+        "sha256": "fd246c7e8f951a7075df86fd7b6c90b7d4e71a30d3da3c207fd04ec90cfab72a"
+      },
+      "state": "ready",
+      "target_digest": "7e49f6060fd08c0d8e631ff457f6cd6c5b1e3e3cda2426584e68636346b199f9"
     }
   }
 }
