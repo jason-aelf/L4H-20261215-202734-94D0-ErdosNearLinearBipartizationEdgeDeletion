@@ -5,7 +5,7 @@ open scoped Cardinal
 
 universe u
 
-theorem wishpool_solution : wishpool_target_prop.{u} := by
+private theorem strict_proof : wishpool_target_prop.{u} := by
   intro ε hε
   obtain ⟨V, G, hcard, hdelete⟩ := Erdos111.exists_strict_bipartization.{u} ε hε
   refine ⟨V, G, ?_, hdelete⟩
@@ -19,3 +19,5 @@ theorem wishpool_solution : wishpool_target_prop.{u} := by
     · rintro ⟨α, heq, hc⟩
       exact ⟨α, heq, hc⟩
   rw [hEq, hcard]
+
+theorem wishpool_solution : wishpool_target_prop := strict_proof
